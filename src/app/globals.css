@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #3a1210;
+  --color-gold: #deb35a;
+  --color-bronze: #7a5714; /* gold for text on cream (AA contrast) */
+  --color-cream: #faf3e7;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--color-cream); color: var(--color-maroon); font-family: var(--font-body); }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  :lang(hi) { line-height: 1.7; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2 text-sm font-semibold transition-colors;
+}
+
+@layer components {
+  .btn-gold { @apply btn bg-gold text-maroon hover:bg-[#e9c579]; }
+  .btn-maroon { @apply btn bg-maroon text-cream hover:bg-[#57201d]; }
+  .btn-outline { @apply btn border border-current; }
+  .card { @apply rounded-2xl border border-maroon/10 bg-white p-6; }
+  .input { @apply mt-1 w-full rounded-lg border border-maroon/30 bg-white px-3 py-2 text-base text-maroon; }
+  .prose-kp { @apply space-y-4 leading-relaxed; }
+  .prose-kp h2 { @apply pt-4 text-2xl; }
+  .prose-kp ul { @apply list-disc pl-6; }
+  .prose-kp ol { @apply list-decimal pl-6; }
+  .prose-kp a { @apply text-bronze underline; }
+}
+
+.reveal-hidden { opacity: 0; transform: translateY(14px); }
+.reveal { transition: opacity .5s ease, transform .5s ease; }
+.marquee-track { animation: marquee 28s linear infinite; width: max-content; }
+.marquee:hover .marquee-track, .marquee[data-paused="true"] .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-hidden { opacity: 1; transform: none; }
+  .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee-copy { display: none; }
+}
